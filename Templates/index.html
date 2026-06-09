@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Números</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contenedor {
+            background: white;
+            width: 700px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border: 1px solid #4facfe;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            background: #4facfe;
+            color: white;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: #2387ff;
+        }
+
+        .resultados {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .1);
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            color: #2387ff;
+        }
+
+        .card p {
+            margin: 0;
+            font-weight: bold;
+            color: #444;
+            word-wrap: break-word;
+        }
+
+        @media(max-width:700px) {
+            .resultados {
+                grid-template-columns: 1fr;
+            }
+
+            .contenedor {
+                width: 90%;
+            }
+        }
+
+        input, select {
+           padding: 12px;
+           font-size: 16px;
+           border-radius: 10px;
+           border: 1px solid #ccc;
+           outline: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Analizador de Números</h1>
+
+       <form method="POST">
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="numeros"
+        placeholder="Ingrese números separados por comas: 10,20,30"
+        required>
+
+    <select name="operacion">
+
+        <option value="suma_totalnumero">Suma_Totalnumero</option>
+
+        <option value="promedio">Promedio</option>
+
+        <option value="mayor">Mayor</option>
+
+        <option value="menor">Menor</option>
+
+        <option value="pares">Pares</option>
+
+        <option value="impares">Impares</option>
+
+        <option value="cuadrados">Elevados al Cuadrado</option>
+
+        <option value="mayores10">Mayores que 10</option>
+
+        <option value="menores20">Menores que 20</option>
+
+        <option value="duplicar">Duplicar cada numero </option>
+
+    </select>
+
+    <button type="submit">
+        Procesar
+    </button>
+
+</form>
+</select>
+
+           {% if resultado %}
+
+           <div class="card" style="margin-top:20px;">
+                <h3>Resultado</h3>
+                <p>{{ resultado }}</p>
+           </div>
+
+           {% endif %}
+           
+</div>           
+</body>
+</html>
